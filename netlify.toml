@@ -1,0 +1,15 @@
+# Netlify configuration for Gaoran Gold Tea (Angular SPA)
+
+[build]
+  command = "npm run build"
+  publish = "dist/gavran-gold-tea/browser"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback — every route serves index.html so Angular's router
+# handles /about, /products, /contact on direct load / refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

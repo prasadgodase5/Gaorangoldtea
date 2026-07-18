@@ -1,0 +1,28 @@
+<header class="site-header" [class.is-scrolled]="scrolled">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="Gaoran Gold home">
+      <app-logo [size]="46" />
+      <span class="brand-text">
+        <span class="brand-name deva">गावरान गोल्ड</span>
+        <span class="brand-sub">GAORAN GOLD · PREMIUM CTC TEA</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation">
+      <span [class.open]="menuOpen"></span>
+    </button>
+
+    <nav class="nav" [class.open]="menuOpen">
+      @for (link of links; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: link.path === '/' }" (click)="closeMenu()">
+        {{ link.label }}
+      </a>
+      }
+      <a class="btn btn--primary nav-cta" routerLink="/contact" (click)="closeMenu()">
+        Contact Us
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,79 @@
+<!-- Page hero -->
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow eyebrow--light">About Us</span>
+    <h1>The true essence of premium tea</h1>
+    <p class="deva about-deva">— {{ info.taglineDeva }} —</p>
+  </div>
+</section>
+
+<!-- Intro split -->
+<section class="section intro">
+  <div class="container intro-grid">
+    <div class="intro-art" appReveal aria-hidden="true">
+      <div class="art-circle"><app-logo [size]="150" /></div>
+    </div>
+    <div class="intro-copy" appReveal [revealDelay]="120">
+      <span class="eyebrow">Who we are</span>
+      <h2 class="section-title">{{ info.brandEn }} · {{ info.region }} CTC Tea</h2>
+      <p>{{ info.aboutEn }}</p>
+      <p>
+        <strong>{{ info.taglineDeva }}</strong> — from the farm, straight to your cup. That
+        promise sits at the heart of everything we pack.
+      </p>
+      <a class="btn btn--ghost" routerLink="/products">See our packs</a>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section values">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">What we stand for</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title">Values steeped into every pack</h2>
+    </div>
+    <div class="values-grid">
+      @for (v of values; track v.title; let i = $index) {
+      <div class="value" appReveal [revealDelay]="i * 90">
+        <span class="value-icon">{{ v.icon }}</span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section process-sec">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow eyebrow--light">From garden to cup</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title process-title">How your tea reaches you</h2>
+    </div>
+    <div class="process-grid">
+      @for (step of process; track step.n; let i = $index) {
+      <div class="p-step" appReveal [revealDelay]="i * 90">
+        <span class="p-n">{{ step.n }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="section founder">
+  <div class="container">
+    <blockquote appReveal>
+      <span class="q-mark">“</span>
+      Every cup of Gaoran Gold reflects our commitment to quality, freshness and the true
+      essence of premium tea.
+      <footer><strong>{{ info.brandEn }}</strong> · {{ info.type }}</footer>
+    </blockquote>
+  </div>
+</section>

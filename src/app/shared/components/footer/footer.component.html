@@ -1,0 +1,54 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <app-logo [size]="52" />
+        <span class="brand-name deva">गावरान गोल्ड</span>
+      </div>
+      <p class="footer-tag deva-tag deva">शेतातून थेट कपात</p>
+      <p class="footer-tag">
+        Premium Darjeeling CTC tea, sourced from selected gardens and expertly processed
+        for a rich, refreshing cup — pure, fresh &amp; natural.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        @for (link of explore; track link.path) {
+        <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="plain">
+        <li>{{ info.company.name }}</li>
+        <li>{{ info.company.address }}</li>
+        <li>
+          Customer care:
+          <a [href]="'tel:' + info.company.phone.split(' ').join('')">{{ info.company.phone }}</a>
+        </li>
+        <li><a [href]="'mailto:' + info.company.email">{{ info.company.email }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Stay in touch</h4>
+      <p class="footer-tag">Offers, new packs &amp; brewing tips — straight to your inbox.</p>
+      <form class="newsletter" (submit)="$event.preventDefault()">
+        <input type="email" placeholder="Your email" aria-label="Email address" required />
+        <button type="submit" class="btn btn--primary">Join</button>
+      </form>
+      <p class="fssai">FSSAI Lic. No. {{ info.company.fssai }}</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {{ year }} {{ info.company.name }}. All rights reserved.</span>
+      <span>100% Veg · Country of Origin: India</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,137 @@
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <span class="eyebrow eyebrow--light">Our Tea</span>
+    <h1>Gaoran Gold Premium CTC Tea</h1>
+    <p>
+      Authentic {{ info.region }} CTC tea with a perfect balance of strength, rich colour
+      and refreshing aroma — available in four convenient pack sizes.
+    </p>
+  </div>
+</section>
+
+<!-- Product showcase -->
+<section class="section showcase">
+  <div class="container showcase-grid">
+    <div class="showcase-photo" appReveal>
+      <img src="products/gaoran-front.jpg" alt="Gaoran Gold Premium CTC Tea pack front" />
+    </div>
+    <div class="showcase-copy" appReveal [revealDelay]="120">
+      <span class="eyebrow">The pack</span>
+      <h2 class="section-title">{{ info.brandEn }} <span class="deva">गावरान गोल्ड</span></h2>
+      <p class="deva showcase-tagline">{{ info.taglineDeva }}</p>
+      <p class="section-lead">{{ info.aboutEn }}</p>
+      <ul class="highlights">
+        <li><span class="veg-mark"></span> 100% Vegetarian — {{ info.ingredients }}</li>
+        <li>🍃 Authentic {{ info.region }} CTC tea</li>
+        <li>✦ Pure · Fresh · Natural</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Packs -->
+<section class="section packs">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Choose your pack</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title">Same great tea, four sizes</h2>
+    </div>
+
+    <div class="pack-grid">
+      @for (pack of packs; track pack.id; let i = $index) {
+      <div appReveal [revealDelay]="i * 90">
+        <app-pack-card [pack]="pack" />
+      </div>
+      }
+    </div>
+
+    <p class="price-note center">
+      * All prices are MRP, inclusive of all taxes. The larger the pack, the better the
+      value per gram. Contact us for bulk / wholesale enquiries.
+    </p>
+  </div>
+</section>
+
+<!-- Specifications -->
+<section class="section specs-sec">
+  <div class="container specs-grid">
+    <div class="specs-copy" appReveal>
+      <span class="eyebrow">Product details</span>
+      <h2 class="section-title">Everything on the pack</h2>
+      <p class="section-lead">{{ info.aboutEn }}</p>
+      <div class="tasting">
+        <span class="tasting-label">Tasting notes</span>
+        <div class="tags">
+          @for (note of info.notes; track note) {
+          <span class="tag">{{ note }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="specs-table" appReveal [revealDelay]="120">
+      <table>
+        <tbody>
+          @for (row of specs; track row.label) {
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            <td>{{ row.value }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      <div class="veg-line">
+        <span class="veg-mark"></span> 100% Vegetarian · Pure · Fresh · Natural
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Storage + manufacturer -->
+<section class="section info-sec">
+  <div class="container info-grid">
+    <div class="info-card" appReveal>
+      <h3>Storage instructions</h3>
+      <ol class="storage-list">
+        @for (s of info.storage; track s) {
+        <li>{{ s }}</li>
+        }
+      </ol>
+    </div>
+    <div class="info-card" appReveal [revealDelay]="120">
+      <h3>Manufactured &amp; marketed by</h3>
+      <p class="mfr-name">{{ info.company.name }}</p>
+      <p class="mfr-line">{{ info.company.address }}</p>
+      <p class="mfr-line">
+        Customer care:
+        <a [href]="'tel:' + info.company.phone.split(' ').join('')">{{ info.company.phone }}</a>
+      </p>
+      <p class="mfr-line">
+        Email: <a [href]="'mailto:' + info.company.email">{{ info.company.email }}</a>
+      </p>
+      <p class="mfr-fssai">FSSAI Lic. No. {{ info.company.fssai }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Promise -->
+<section class="section promise">
+  <div class="container promise-inner">
+    <div class="promise-item">
+      <span>🍃</span>
+      <h3>Real Darjeeling</h3>
+      <p>Sourced from selected gardens for a genuinely authentic cup.</p>
+    </div>
+    <div class="promise-item">
+      <span>🔒</span>
+      <h3>Sealed fresh</h3>
+      <p>Packed to preserve aroma, with a 12-month shelf life.</p>
+    </div>
+    <div class="promise-item">
+      <span>📦</span>
+      <h3>Bulk & wholesale</h3>
+      <p>Buying for a shop or café? Talk to us about wholesale rates.</p>
+    </div>
+  </div>
+</section>

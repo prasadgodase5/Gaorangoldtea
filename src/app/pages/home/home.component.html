@@ -1,0 +1,166 @@
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="hero-tagline deva">— {{ info.taglineDeva }} —</span>
+      <h1 class="hero-title">
+        Authentic Darjeeling<br />in every <em>golden</em> cup
+      </h1>
+      <p class="hero-lead">
+        {{ info.brandEn }} {{ info.type }} is sourced from selected tea gardens and expertly
+        processed for a perfect balance of strength, rich colour and a refreshing aroma.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" routerLink="/products">View Our Tea</a>
+        <a class="btn btn--light" routerLink="/about">Our Story</a>
+      </div>
+
+      <div class="hero-stats">
+        @for (s of stats; track s.label) {
+        <div class="hero-stat">
+          <span class="stat-value">{{ s.value }}</span>
+          <span class="stat-label">{{ s.label }}</span>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Real product pack -->
+    <div class="hero-visual">
+      <div class="pack-3d">
+        <div class="pack-face">
+          <img src="products/gaoran-front.jpg"
+            alt="Gaoran Gold Premium CTC Tea — 1 kg pack" />
+        </div>
+        <div class="pack-spine" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PURE FRESH NATURAL strip -->
+  <div class="descriptor-strip">
+    <div class="container descriptor-inner">
+      @for (d of info.descriptors; track d) {
+      <span class="descriptor">✦ {{ d }}</span>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section features">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Why Gaoran Gold</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title">Premium tea, honestly made</h2>
+    </div>
+    <div class="feature-grid">
+      @for (f of features; track f.title; let i = $index) {
+      <div class="feature" appReveal [revealDelay]="i * 90">
+        <span class="feature-icon">{{ f.icon }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="section story">
+  <div class="container story-grid">
+    <div class="story-art" appReveal aria-hidden="true">
+      <div class="art-emblem"><app-logo [size]="120" /></div>
+      <div class="art-badge deva">दार्जिलिंग<br /><span>CTC TEA</span></div>
+    </div>
+    <div class="story-copy" appReveal [revealDelay]="120">
+      <span class="eyebrow">About us</span>
+      <h2 class="section-title">The true essence of premium tea</h2>
+      <p class="section-lead">{{ info.aboutEn }}</p>
+      <a class="btn btn--ghost" routerLink="/about">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKS ============ -->
+<section class="section packs">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Choose your pack</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title">One great tea, four handy sizes</h2>
+      <p class="section-lead">
+        From a 100 g trial box to the value 1 kg pack — the same Gaoran Gold Premium CTC
+        Tea inside, at a better price per gram as you go bigger.
+      </p>
+    </div>
+
+    <div class="pack-grid">
+      @for (pack of packs; track pack.id; let i = $index) {
+      <div appReveal [revealDelay]="i * 100">
+        <app-pack-card [pack]="pack" />
+      </div>
+      }
+    </div>
+
+    <div class="center more-cta">
+      <a class="btn btn--primary" routerLink="/products">See all pack sizes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BREW GUIDE ============ -->
+<section class="section brew">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow eyebrow--light">The perfect cup</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title brew-title">Four steps to a golden brew</h2>
+    </div>
+    <div class="brew-grid">
+      @for (step of steps; track step.n; let i = $index) {
+      <div class="brew-step" appReveal [revealDelay]="i * 90">
+        <span class="brew-n">{{ step.n }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Loved across Maharashtra</span>
+      <div class="divider-leaf"></div>
+      <h2 class="section-title">What our cup-mates say</h2>
+    </div>
+    <div class="t-grid">
+      @for (t of testimonials; track t.name; let i = $index) {
+      <figure class="t-card" appReveal [revealDelay]="i * 110">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>{{ t.quote }}</blockquote>
+        <figcaption>
+          <span class="t-name">{{ t.name }}</span>
+          <span class="t-role">{{ t.role }}</span>
+        </figcaption>
+      </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="container cta-inner" appReveal>
+    <span class="cta-tagline deva">{{ info.taglineDeva }}</span>
+    <h2>Bring home the gold.</h2>
+    <p>Real Darjeeling CTC — pure, fresh and natural. Ask for Gaoran Gold at your local store.</p>
+    <a class="btn btn--primary" routerLink="/contact">Contact Us</a>
+  </div>
+</section>

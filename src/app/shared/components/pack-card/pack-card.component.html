@@ -1,0 +1,40 @@
+<article class="pack" [class.pack--popular]="pack.badge">
+  @if (pack.badge) {
+  <span class="ribbon">{{ pack.badge }}</span>
+  }
+
+  <!-- Real pack artwork with size badge -->
+  <div class="pack-visual">
+    <div class="box-photo">
+      <img src="products/gaoran-front-clean.jpg"
+        [attr.alt]="'Gaoran Gold Premium CTC Tea — ' + pack.size + ' pack'" loading="lazy" />
+      <span class="size-badge">{{ pack.size }}</span>
+    </div>
+  </div>
+
+  <div class="pack-body">
+    <h3>{{ pack.size }} Pack</h3>
+    <p class="pack-sub">Gaoran Gold Premium CTC Tea · Darjeeling</p>
+
+    <div class="pack-price">
+      @if (pack.price !== null) {
+      <div class="price-row">
+        <span class="amount">₹{{ pack.price }}</span>
+        <span class="per-gram">₹{{ pricePerGram }} / gm</span>
+      </div>
+      <span class="mrp-label">MRP incl. of all taxes</span>
+      } @else {
+      <span class="amount amount--soon">Price on request</span>
+      <span class="mrp-label">Contact us for current rate</span>
+      }
+    </div>
+
+    <ul class="pack-meta">
+      <li><span class="veg-mark"></span> 100% Veg</li>
+      <li>Net wt. {{ pack.size }}</li>
+      <li>Best before 12 months</li>
+    </ul>
+
+    <p class="pack-availability">Available at retail stores near you</p>
+  </div>
+</article>
