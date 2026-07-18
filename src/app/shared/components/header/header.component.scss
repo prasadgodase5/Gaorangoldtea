@@ -42,15 +42,16 @@
 .brand-name {
   font-family: var(--font-deva);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 2.1rem;
+  line-height: 1;
   color: var(--accent-strong);
 }
 
 .brand-sub {
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
   color: var(--text-muted);
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 /* Over the crimson hero (not scrolled) — lift to gold/cream */
@@ -204,10 +205,10 @@
 
 @media (max-width: 420px) {
   .brand-name {
-    font-size: 1.25rem;
+    font-size: 1.6rem;
   }
 
   .brand-sub {
-    font-size: 0.52rem;
+    font-size: 0.56rem;
   }
 }
